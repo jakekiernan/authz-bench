@@ -82,3 +82,42 @@ func TestCrossTenantDenied(t *testing.T) {
 		}
 	}
 }
+
+func TestCrossTenantBindingDenied(t *testing.T) {
+	policyDir, err := PolicyDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := domains.World{SaaS: domains.SaaSWorld{
+		Tenants: []string{"t0", "t1"},
+		Users: []domains.SaaSUser{
+			{ID: "alice", Tenant: "t0"},
+			{ID: "bob", Tenant: "t1"},
+		},
+		Projects: []domains.SaaSProject{
+			{ID: "p0", Tenant: "t0"},
+			{ID: "p1", Tenant: "t1"},
+		},
+		Bindings: []domains.SaaSBinding{
+			{User: "alice", Project: "p1", Permission: "edit"},
+		},
+	}}
+	ctx := context.Background()
+	eng, err := Load(ctx, w, domains.SaaS, policyDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q := ToAuthz(domains.Query{Domain: domains.SaaS, Principal: "alice", Action: "edit", Resource: "p1"})
+	if domains.Oracle(w, domains.Query{Domain: domains.SaaS, Principal: "alice", Action: "edit", Resource: "p1"}) {
+		t.Fatal("oracle allowed cross-tenant binding")
+	}
+	for _, e := range eng.All() {
+		ok, err := e.Check(ctx, q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if ok {
+			t.Fatalf("%s allowed cross-tenant binding", e.Name())
+		}
+	}
+}
