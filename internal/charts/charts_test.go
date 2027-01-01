@@ -1,6 +1,7 @@
 package charts
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"testing"
@@ -15,7 +16,21 @@ func TestWriteAllFromCheckedInReport(t *testing.T) {
 	if err := WriteAll(report, dir); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "latency_p50.svg")); err != nil {
-		t.Fatal(err)
+	checkedIn := filepath.Join("..", "..", "results", "charts")
+	for _, name := range []string{
+		"latency_p50.svg", "latency_p99.svg", "throughput.svg", "load_ms.svg",
+		"scale_depth.svg", "scale_docs.svg",
+	} {
+		got, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		want, err := os.ReadFile(filepath.Join(checkedIn, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(got, want) {
+			t.Errorf("%s does not match generator output from results/bench.json", name)
+		}
 	}
 }
