@@ -1,0 +1,333 @@
+{
+  "generated_at": "2027-01-01T19:42:36Z",
+  "go_version": "go1.27.5",
+  "gomaxprocs": 4,
+  "seed": 42,
+  "quick": false,
+  "hardware": "host=cursor cpus=4 go=go1.27.5",
+  "results": [
+    {
+      "engine": "rebac",
+      "domain": "drive",
+      "load_ms": 1.383,
+      "heap_bytes": 285360,
+      "cold": {
+        "p50_us": 15.944,
+        "p99_us": 67.23,
+        "n": 134
+      },
+      "warm": {
+        "p50_us": 12.592,
+        "p99_us": 50.677,
+        "n": 134
+      },
+      "throughput_per_sec": 111040
+    },
+    {
+      "engine": "cedar",
+      "domain": "drive",
+      "load_ms": 2.334,
+      "heap_bytes": 484408,
+      "cold": {
+        "p50_us": 33.318,
+        "p99_us": 119.889,
+        "n": 134
+      },
+      "warm": {
+        "p50_us": 31.154,
+        "p99_us": 93.252,
+        "n": 134
+      },
+      "throughput_per_sec": 60060
+    },
+    {
+      "engine": "opa",
+      "domain": "drive",
+      "load_ms": 1.879,
+      "heap_bytes": 328960,
+      "cold": {
+        "p50_us": 650.464,
+        "p99_us": 2937.047,
+        "n": 134
+      },
+      "warm": {
+        "p50_us": 631.877,
+        "p99_us": 3044.458,
+        "n": 134
+      },
+      "throughput_per_sec": 3716.666666666667
+    },
+    {
+      "engine": "rebac",
+      "domain": "saas",
+      "load_ms": 0.241,
+      "heap_bytes": 0,
+      "cold": {
+        "p50_us": 2.2,
+        "p99_us": 10.83,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 1.881,
+        "p99_us": 3.54,
+        "n": 133
+      },
+      "throughput_per_sec": 1366566.6666666667
+    },
+    {
+      "engine": "cedar",
+      "domain": "saas",
+      "load_ms": 0.157,
+      "heap_bytes": 68672,
+      "cold": {
+        "p50_us": 1.423,
+        "p99_us": 12.257,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 0.9,
+        "p99_us": 2.105,
+        "n": 133
+      },
+      "throughput_per_sec": 2002843.3333333335
+    },
+    {
+      "engine": "opa",
+      "domain": "saas",
+      "load_ms": 1.078,
+      "heap_bytes": 157888,
+      "cold": {
+        "p50_us": 19.777,
+        "p99_us": 43.632,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 21.858,
+        "p99_us": 165.962,
+        "n": 133
+      },
+      "throughput_per_sec": 73023.33333333334
+    },
+    {
+      "engine": "rebac",
+      "domain": "codehost",
+      "load_ms": 0.358,
+      "heap_bytes": 0,
+      "cold": {
+        "p50_us": 1.975,
+        "p99_us": 6.7,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 1.851,
+        "p99_us": 2.939,
+        "n": 133
+      },
+      "throughput_per_sec": 1304343.3333333335
+    },
+    {
+      "engine": "cedar",
+      "domain": "codehost",
+      "load_ms": 0.275,
+      "heap_bytes": 100808,
+      "cold": {
+        "p50_us": 10.46,
+        "p99_us": 20.697,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 10.007,
+        "p99_us": 24.688,
+        "n": 133
+      },
+      "throughput_per_sec": 198553.33333333334
+    },
+    {
+      "engine": "opa",
+      "domain": "codehost",
+      "load_ms": 1.688,
+      "heap_bytes": 211608,
+      "cold": {
+        "p50_us": 101.719,
+        "p99_us": 459.508,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 96.397,
+        "p99_us": 507.113,
+        "n": 133
+      },
+      "throughput_per_sec": 17060
+    }
+  ],
+  "scaling": [
+    {
+      "engine": "rebac",
+      "dimension": "drive_depth",
+      "value": 2,
+      "p50_us": 14.307,
+      "p99_us": 49.907,
+      "load_ms": 0.993,
+      "tuples": 411
+    },
+    {
+      "engine": "cedar",
+      "dimension": "drive_depth",
+      "value": 2,
+      "p50_us": 21.645,
+      "p99_us": 52.813,
+      "load_ms": 1.936,
+      "tuples": 411
+    },
+    {
+      "engine": "opa",
+      "dimension": "drive_depth",
+      "value": 2,
+      "p50_us": 494.524,
+      "p99_us": 2692.168,
+      "load_ms": 1.967,
+      "tuples": 411
+    },
+    {
+      "engine": "rebac",
+      "dimension": "drive_depth",
+      "value": 4,
+      "p50_us": 19.882,
+      "p99_us": 84.019,
+      "load_ms": 1.705,
+      "tuples": 504
+    },
+    {
+      "engine": "cedar",
+      "dimension": "drive_depth",
+      "value": 4,
+      "p50_us": 37.86,
+      "p99_us": 185.607,
+      "load_ms": 2.192,
+      "tuples": 504
+    },
+    {
+      "engine": "opa",
+      "dimension": "drive_depth",
+      "value": 4,
+      "p50_us": 764.197,
+      "p99_us": 5127.852,
+      "load_ms": 1.382,
+      "tuples": 504
+    },
+    {
+      "engine": "rebac",
+      "dimension": "drive_depth",
+      "value": 8,
+      "p50_us": 20.402,
+      "p99_us": 40.329,
+      "load_ms": 2.186,
+      "tuples": 709
+    },
+    {
+      "engine": "cedar",
+      "dimension": "drive_depth",
+      "value": 8,
+      "p50_us": 57.934,
+      "p99_us": 146.501,
+      "load_ms": 3.337,
+      "tuples": 709
+    },
+    {
+      "engine": "opa",
+      "dimension": "drive_depth",
+      "value": 8,
+      "p50_us": 436.149,
+      "p99_us": 4334.344,
+      "load_ms": 1.853,
+      "tuples": 709
+    },
+    {
+      "engine": "rebac",
+      "dimension": "drive_docs",
+      "value": 20,
+      "p50_us": 3.389,
+      "p99_us": 12.399,
+      "load_ms": 0.204,
+      "tuples": 79
+    },
+    {
+      "engine": "cedar",
+      "dimension": "drive_docs",
+      "value": 20,
+      "p50_us": 6.494,
+      "p99_us": 12.552,
+      "load_ms": 0.201,
+      "tuples": 79
+    },
+    {
+      "engine": "opa",
+      "dimension": "drive_docs",
+      "value": 20,
+      "p50_us": 48.123,
+      "p99_us": 178.336,
+      "load_ms": 1.711,
+      "tuples": 79
+    },
+    {
+      "engine": "rebac",
+      "dimension": "drive_docs",
+      "value": 60,
+      "p50_us": 2.745,
+      "p99_us": 13.28,
+      "load_ms": 0.55,
+      "tuples": 222
+    },
+    {
+      "engine": "cedar",
+      "dimension": "drive_docs",
+      "value": 60,
+      "p50_us": 24.269,
+      "p99_us": 57.471,
+      "load_ms": 1.274,
+      "tuples": 222
+    },
+    {
+      "engine": "opa",
+      "dimension": "drive_docs",
+      "value": 60,
+      "p50_us": 32.124,
+      "p99_us": 342.808,
+      "load_ms": 1.256,
+      "tuples": 222
+    },
+    {
+      "engine": "rebac",
+      "dimension": "drive_docs",
+      "value": 120,
+      "p50_us": 5.696,
+      "p99_us": 27.285,
+      "load_ms": 1.034,
+      "tuples": 435
+    },
+    {
+      "engine": "cedar",
+      "dimension": "drive_docs",
+      "value": 120,
+      "p50_us": 74.639,
+      "p99_us": 219.994,
+      "load_ms": 2.142,
+      "tuples": 435
+    },
+    {
+      "engine": "opa",
+      "dimension": "drive_docs",
+      "value": 120,
+      "p50_us": 45.769,
+      "p99_us": 943.089,
+      "load_ms": 1.465,
+      "tuples": 435
+    }
+  ],
+  "notes": [
+    "In-process evaluation only; no network hop.",
+    "Cold is the first pass after load. Warm follows a warmup pass of the same queries.",
+    "Cedar policies are generated per grant; OPA uses graph.reachable because recursive rules do not compile.",
+    "HeapBytes is HeapAlloc after load and GC, minus a baseline taken before load."
+  ]
+}
