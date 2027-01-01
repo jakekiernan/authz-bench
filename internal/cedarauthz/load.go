@@ -107,10 +107,21 @@ func LoadSaaS(w domains.SaaSWorld) (*Engine, error) {
 			fmt.Fprintf(&b, "permit (principal == User::%q, action in [Action::\"view\", Action::\"edit\"], resource in Org::%q);\n", u.ID, u.Tenant)
 		}
 	}
+	userTenant := make(map[string]string, len(w.Users))
+	for _, u := range w.Users {
+		userTenant[u.ID] = u.Tenant
+	}
+	projectTenant := make(map[string]string, len(w.Projects))
 	for _, p := range w.Projects {
 		entities[uid("Project", p.ID)] = entity("Project", p.ID, uid("Org", p.Tenant))
+		projectTenant[p.ID] = p.Tenant
 	}
 	for _, bind := range w.Bindings {
+		// Bindings are not a tenant bypass. ReBAC intersects in_tenant and
+		// OPA requires active_member of the project tenant.
+		if userTenant[bind.User] == "" || userTenant[bind.User] != projectTenant[bind.Project] {
+			continue
+		}
 		if bind.Permission == "edit" {
 			fmt.Fprintf(&b, "permit (principal == User::%q, action in [Action::\"view\", Action::\"edit\"], resource == Project::%q);\n", bind.User, bind.Project)
 		} else {
