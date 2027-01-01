@@ -8,9 +8,11 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/authz-bench ./cmd/authz-bench
 
 FROM gcr.io/distroless/static-debian12:nonroot
-WORKDIR /app
+# /app is root-owned, so bench cannot mkdir results/. nonroot owns this workdir.
+WORKDIR /home/nonroot
 COPY --from=build /out/authz-bench /app/authz-bench
-COPY policies /app/policies
+COPY --chown=65532:65532 policies /home/nonroot/policies
+COPY --chown=65532:65532 results /home/nonroot/results
 USER nonroot
 ENTRYPOINT ["/app/authz-bench"]
 CMD ["demo"]
