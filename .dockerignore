@@ -1,0 +1,6 @@
+.git
+bin
+results
+coverage.out
+*.md
+.github

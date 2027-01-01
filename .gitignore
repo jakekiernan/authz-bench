@@ -1,0 +1,24 @@
+# Binaries
+/bin/
+/authz-bench
+*.exe
+
+# Test and coverage
+coverage.out
+coverage.html
+bin/
+*.test
+
+# Go
+vendor/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Local bench scratch (checked-in results live under results/)
+/tmp/
