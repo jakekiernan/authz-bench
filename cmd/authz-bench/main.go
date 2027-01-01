@@ -16,7 +16,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintf(os.Stderr, "usage: authz-bench <demo|bench|diff|consistency|charts>\n")
+		fmt.Fprintf(os.Stderr, "usage: authz-bench <demo|bench|bench-quick|diff|consistency|charts>\n")
 		os.Exit(2)
 	}
 	ctx := context.Background()
@@ -150,10 +150,14 @@ func runBench(ctx context.Context, quick bool) error {
 	if err := bench.WriteReport(name, rep); err != nil {
 		return err
 	}
-	if err := charts.WriteAll(name, "results/charts"); err != nil {
-		return err
+	if !quick {
+		if err := charts.WriteAll(name, "results/charts"); err != nil {
+			return err
+		}
+		fmt.Printf("wrote %s and results/charts\n", name)
+	} else {
+		fmt.Printf("wrote %s\n", name)
 	}
-	fmt.Printf("wrote %s and results/charts\n", name)
 	for _, r := range rep.Results {
 		fmt.Printf("%s/%s load=%.2fms warm_p50=%.1fus warm_p99=%.1fus tps=%.0f heap=%d\n",
 			r.Domain, r.Engine, r.LoadMS, r.Warm.P50, r.Warm.P99, r.ThroughputPS, r.HeapBytes)

@@ -57,7 +57,7 @@ flowchart LR
 | `internal/domains` | Drive, SaaS, Codehost generators and oracle |
 | `internal/cedarauthz` | One Cedar policy per grant |
 | `internal/opaauthz` | Prepared Rego queries |
-| `policies/` | Rego sources |
+| `policies/` | Rego sources; Cedar policies are generated at load |
 | `results/` | Checked-in measurements and charts |
 
 Equivalence is at the decision. Cedar uses entity parents and generated permits. OPA cannot compile recursive rules, so Drive inheritance and nested groups use `graph.reachable`. ReBAC walks the tuple graph at check time.
