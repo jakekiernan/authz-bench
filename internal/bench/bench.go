@@ -15,6 +15,7 @@ import (
 	"github.com/jakekiernan/authz-bench/internal/authz"
 	"github.com/jakekiernan/authz-bench/internal/cedarauthz"
 	"github.com/jakekiernan/authz-bench/internal/domains"
+	"github.com/jakekiernan/authz-bench/internal/fgaauthz"
 	"github.com/jakekiernan/authz-bench/internal/harness"
 	"github.com/jakekiernan/authz-bench/internal/opaauthz"
 	"github.com/jakekiernan/authz-bench/internal/rebacauthz"
@@ -108,6 +109,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			"In-process evaluation only; no network hop.",
 			"Cold is the first pass after load. Warm follows a warmup pass of the same queries.",
 			"Cedar policies are generated per grant; OPA uses graph.reachable because recursive rules do not compile.",
+			"OpenFGA runs in-process on the memory datastore with the check query cache disabled.",
 			"HeapBytes is HeapAlloc after load and GC, minus a baseline taken before load.",
 		},
 	}
@@ -117,7 +119,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		if len(domainQueries) == 0 {
 			continue
 		}
-		for _, name := range []string{"rebac", "cedar", "opa"} {
+		for _, name := range harness.EngineNames {
 			res, err := measureEngine(ctx, w, domain, name, cfg.PolicyDir, domainQueries, cfg)
 			if err != nil {
 				return Report{}, err
@@ -142,9 +144,12 @@ func measureEngine(ctx context.Context, w domains.World, domain, name, policyDir
 	runtime.ReadMemStats(&before)
 
 	start := time.Now()
-	eng, err := loadOne(ctx, w, domain, name, policyDir)
+	eng, closer, err := loadOne(ctx, w, domain, name, policyDir)
 	if err != nil {
 		return EngineResult{}, err
+	}
+	if closer != nil {
+		defer closer()
 	}
 	loadMS := float64(time.Since(start).Microseconds()) / 1000
 
@@ -181,16 +186,25 @@ func measureEngine(ctx context.Context, w domains.World, domain, name, policyDir
 	}, nil
 }
 
-func loadOne(ctx context.Context, w domains.World, domain, name, policyDir string) (authz.Engine, error) {
+func loadOne(ctx context.Context, w domains.World, domain, name, policyDir string) (authz.Engine, func(), error) {
 	switch name {
 	case "rebac":
-		return rebacauthz.Load(w, domain)
+		eng, err := rebacauthz.Load(w, domain)
+		return eng, nil, err
 	case "cedar":
-		return cedarauthz.Load(w, domain)
+		eng, err := cedarauthz.Load(w, domain)
+		return eng, nil, err
 	case "opa":
-		return opaauthz.Load(ctx, w, domain, policyDir)
+		eng, err := opaauthz.Load(ctx, w, domain, policyDir)
+		return eng, nil, err
+	case "openfga":
+		eng, err := fgaauthz.Load(ctx, w, domain, policyDir)
+		if err != nil {
+			return nil, nil, err
+		}
+		return eng, eng.Close, nil
 	default:
-		return nil, fmt.Errorf("unknown engine %s", name)
+		return nil, nil, fmt.Errorf("unknown engine %s", name)
 	}
 }
 
@@ -279,14 +293,17 @@ func measureScaling(ctx context.Context, cfg Config) ([]ScalePoint, error) {
 			return nil, err
 		}
 		qs := filterDomain(domains.Queries(w, 90, 3), domains.Drive)
-		for _, name := range []string{"rebac", "cedar", "opa"} {
+		for _, name := range harness.EngineNames {
 			start := time.Now()
-			eng, err := loadOne(ctx, w, domains.Drive, name, cfg.PolicyDir)
+			eng, closer, err := loadOne(ctx, w, domains.Drive, name, cfg.PolicyDir)
 			if err != nil {
 				return nil, err
 			}
 			loadMS := float64(time.Since(start).Microseconds()) / 1000
 			lat, err := timeChecks(ctx, eng, qs)
+			if closer != nil {
+				closer()
+			}
 			if err != nil {
 				return nil, err
 			}
@@ -311,14 +328,17 @@ func measureScaling(ctx context.Context, cfg Config) ([]ScalePoint, error) {
 			return nil, err
 		}
 		qs := filterDomain(domains.Queries(w, 90, 4), domains.Drive)
-		for _, name := range []string{"rebac", "cedar", "opa"} {
+		for _, name := range harness.EngineNames {
 			start := time.Now()
-			eng, err := loadOne(ctx, w, domains.Drive, name, cfg.PolicyDir)
+			eng, closer, err := loadOne(ctx, w, domains.Drive, name, cfg.PolicyDir)
 			if err != nil {
 				return nil, err
 			}
 			loadMS := float64(time.Since(start).Microseconds()) / 1000
 			lat, err := timeChecks(ctx, eng, qs)
+			if closer != nil {
+				closer()
+			}
 			if err != nil {
 				return nil, err
 			}

@@ -1,0 +1,192 @@
+{
+  "generated_at": "2027-01-02T00:32:45Z",
+  "go_version": "go1.27.5",
+  "gomaxprocs": 4,
+  "seed": 42,
+  "full": true,
+  "hardware": "host=cursor cpus=4 go=go1.27.5",
+  "points": [
+    {
+      "engine": "rebac",
+      "target_tuples": 1000,
+      "tuples": 1225,
+      "entities": 548,
+      "heap_bytes": 600600,
+      "load_ms": 3.471,
+      "p50_us": 13.004,
+      "p99_us": 49.403,
+      "n": 80
+    },
+    {
+      "engine": "cedar",
+      "target_tuples": 1000,
+      "tuples": 1225,
+      "entities": 548,
+      "heap_bytes": 1144624,
+      "load_ms": 12.472,
+      "p50_us": 101.107,
+      "p99_us": 3382.947,
+      "n": 80
+    },
+    {
+      "engine": "opa",
+      "target_tuples": 1000,
+      "tuples": 1225,
+      "entities": 548,
+      "heap_bytes": 597008,
+      "load_ms": 1.983,
+      "p50_us": 1022.156,
+      "p99_us": 8213.675,
+      "n": 80
+    },
+    {
+      "engine": "openfga",
+      "target_tuples": 1000,
+      "tuples": 1225,
+      "entities": 548,
+      "heap_bytes": 843480,
+      "load_ms": 68.095,
+      "p50_us": 7862.798,
+      "p99_us": 105059.826,
+      "n": 80
+    },
+    {
+      "engine": "rebac",
+      "target_tuples": 10000,
+      "tuples": 12274,
+      "entities": 5498,
+      "heap_bytes": 5152744,
+      "load_ms": 55.264,
+      "p50_us": 18.376,
+      "p99_us": 78.585,
+      "n": 80
+    },
+    {
+      "engine": "cedar",
+      "target_tuples": 10000,
+      "tuples": 12274,
+      "entities": 5498,
+      "heap_bytes": 11243792,
+      "load_ms": 108.751,
+      "p50_us": 1129.563,
+      "p99_us": 7760.882,
+      "n": 80
+    },
+    {
+      "engine": "opa",
+      "target_tuples": 10000,
+      "tuples": 12274,
+      "entities": 5498,
+      "heap_bytes": 4345704,
+      "load_ms": 25.889,
+      "p50_us": 22153.628,
+      "p99_us": 90297.667,
+      "n": 80
+    },
+    {
+      "engine": "openfga",
+      "target_tuples": 10000,
+      "tuples": 12274,
+      "entities": 5498,
+      "heap_bytes": 0,
+      "load_ms": 812.126,
+      "p50_us": 9089.727,
+      "p99_us": 123190.265,
+      "n": 80
+    },
+    {
+      "engine": "rebac",
+      "target_tuples": 100000,
+      "tuples": 122670,
+      "entities": 54998,
+      "heap_bytes": 69211464,
+      "load_ms": 539.77,
+      "p50_us": 28.355,
+      "p99_us": 78.525,
+      "n": 80
+    },
+    {
+      "engine": "cedar",
+      "target_tuples": 100000,
+      "tuples": 122670,
+      "entities": 54998,
+      "heap_bytes": 112397984,
+      "load_ms": 863.125,
+      "p50_us": 24481.087,
+      "p99_us": 185495.23,
+      "n": 80
+    },
+    {
+      "engine": "opa",
+      "target_tuples": 100000,
+      "tuples": 122670,
+      "entities": 54998,
+      "heap_bytes": 42355648,
+      "load_ms": 134.815,
+      "p50_us": 206651.351,
+      "p99_us": 682117.654,
+      "n": 80
+    },
+    {
+      "engine": "openfga",
+      "target_tuples": 100000,
+      "tuples": 122670,
+      "entities": 54998,
+      "heap_bytes": 0,
+      "load_ms": 4807.941,
+      "p50_us": 8126.521,
+      "p99_us": 114698.344,
+      "n": 80
+    },
+    {
+      "engine": "rebac",
+      "target_tuples": 500000,
+      "tuples": 613288,
+      "entities": 274998,
+      "heap_bytes": 320038552,
+      "load_ms": 2463.195,
+      "p50_us": 33.638,
+      "p99_us": 88.697,
+      "n": 80
+    },
+    {
+      "engine": "cedar",
+      "target_tuples": 500000,
+      "tuples": 613288,
+      "entities": 274998,
+      "heap_bytes": 577398768,
+      "load_ms": 3167.1,
+      "p50_us": 210083.73,
+      "p99_us": 424976.08,
+      "n": 80
+    },
+    {
+      "engine": "opa",
+      "target_tuples": 500000,
+      "tuples": 613288,
+      "entities": 274998,
+      "heap_bytes": 222767112,
+      "load_ms": 874.438,
+      "p50_us": 1060333.935,
+      "p99_us": 3688461.188,
+      "n": 80
+    },
+    {
+      "engine": "openfga",
+      "target_tuples": 500000,
+      "tuples": 613288,
+      "entities": 274998,
+      "heap_bytes": 0,
+      "load_ms": 26635.1,
+      "p50_us": 9152.722,
+      "p99_us": 180853.017,
+      "n": 80
+    }
+  ],
+  "notes": [
+    "Drive tuple count is the independent variable. SaaS and Codehost stay at DemoSize.",
+    "HeapBytes is HeapAlloc after load and GC, minus a baseline taken before load.",
+    "p99 is one timed pass after load. OpenFGA check query cache is disabled.",
+    "500000-tuple runs are opt-in via authz-bench scale-full; CI uses 200 and 800."
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:42:36Z",
+  "generated_at": "2027-01-02T00:36:35Z",
   "go_version": "go1.27.5",
   "gomaxprocs": 4,
   "seed": 42,
@@ -9,155 +9,206 @@
     {
       "engine": "rebac",
       "domain": "drive",
-      "load_ms": 1.383,
-      "heap_bytes": 285360,
+      "load_ms": 1.272,
+      "heap_bytes": 284856,
       "cold": {
-        "p50_us": 15.944,
-        "p99_us": 67.23,
+        "p50_us": 14.885,
+        "p99_us": 56.869,
         "n": 134
       },
       "warm": {
-        "p50_us": 12.592,
-        "p99_us": 50.677,
+        "p50_us": 19.759,
+        "p99_us": 106.607,
         "n": 134
       },
-      "throughput_per_sec": 111040
+      "throughput_per_sec": 141003.33333333334
     },
     {
       "engine": "cedar",
       "domain": "drive",
-      "load_ms": 2.334,
-      "heap_bytes": 484408,
+      "load_ms": 1.211,
+      "heap_bytes": 484616,
       "cold": {
-        "p50_us": 33.318,
-        "p99_us": 119.889,
+        "p50_us": 32.421,
+        "p99_us": 137.877,
         "n": 134
       },
       "warm": {
-        "p50_us": 31.154,
-        "p99_us": 93.252,
+        "p50_us": 33.147,
+        "p99_us": 197.305,
         "n": 134
       },
-      "throughput_per_sec": 60060
+      "throughput_per_sec": 66060
     },
     {
       "engine": "opa",
       "domain": "drive",
-      "load_ms": 1.879,
-      "heap_bytes": 328960,
+      "load_ms": 1.887,
+      "heap_bytes": 328576,
       "cold": {
-        "p50_us": 650.464,
-        "p99_us": 2937.047,
+        "p50_us": 639.637,
+        "p99_us": 2921.911,
         "n": 134
       },
       "warm": {
-        "p50_us": 631.877,
-        "p99_us": 3044.458,
+        "p50_us": 624.473,
+        "p99_us": 2830.814,
         "n": 134
       },
-      "throughput_per_sec": 3716.666666666667
+      "throughput_per_sec": 4043.3333333333335
+    },
+    {
+      "engine": "openfga",
+      "domain": "drive",
+      "load_ms": 22.939,
+      "heap_bytes": 249896,
+      "cold": {
+        "p50_us": 9309.899,
+        "p99_us": 142513.279,
+        "n": 134
+      },
+      "warm": {
+        "p50_us": 9330.849,
+        "p99_us": 131215.644,
+        "n": 134
+      },
+      "throughput_per_sec": 73.33333333333334
     },
     {
       "engine": "rebac",
       "domain": "saas",
-      "load_ms": 0.241,
-      "heap_bytes": 0,
+      "load_ms": 0.261,
+      "heap_bytes": 38336,
       "cold": {
-        "p50_us": 2.2,
-        "p99_us": 10.83,
+        "p50_us": 1.905,
+        "p99_us": 5.592,
         "n": 133
       },
       "warm": {
-        "p50_us": 1.881,
-        "p99_us": 3.54,
+        "p50_us": 1.878,
+        "p99_us": 3.713,
         "n": 133
       },
-      "throughput_per_sec": 1366566.6666666667
+      "throughput_per_sec": 1179810
     },
     {
       "engine": "cedar",
       "domain": "saas",
-      "load_ms": 0.157,
-      "heap_bytes": 68672,
+      "load_ms": 0.188,
+      "heap_bytes": 68848,
       "cold": {
-        "p50_us": 1.423,
-        "p99_us": 12.257,
+        "p50_us": 1.294,
+        "p99_us": 3.972,
         "n": 133
       },
       "warm": {
-        "p50_us": 0.9,
-        "p99_us": 2.105,
+        "p50_us": 0.948,
+        "p99_us": 2.146,
         "n": 133
       },
-      "throughput_per_sec": 2002843.3333333335
+      "throughput_per_sec": 1953040
     },
     {
       "engine": "opa",
       "domain": "saas",
-      "load_ms": 1.078,
-      "heap_bytes": 157888,
+      "load_ms": 1.278,
+      "heap_bytes": 157952,
       "cold": {
-        "p50_us": 19.777,
-        "p99_us": 43.632,
+        "p50_us": 20.605,
+        "p99_us": 46.302,
         "n": 133
       },
       "warm": {
-        "p50_us": 21.858,
-        "p99_us": 165.962,
+        "p50_us": 20.072,
+        "p99_us": 71.85,
         "n": 133
       },
-      "throughput_per_sec": 73023.33333333334
+      "throughput_per_sec": 90916.66666666667
+    },
+    {
+      "engine": "openfga",
+      "domain": "saas",
+      "load_ms": 5.932,
+      "heap_bytes": 73136,
+      "cold": {
+        "p50_us": 669.45,
+        "p99_us": 1203.985,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 648.158,
+        "p99_us": 1123.656,
+        "n": 133
+      },
+      "throughput_per_sec": 1443.3333333333335
     },
     {
       "engine": "rebac",
       "domain": "codehost",
-      "load_ms": 0.358,
+      "load_ms": 0.454,
       "heap_bytes": 0,
       "cold": {
-        "p50_us": 1.975,
-        "p99_us": 6.7,
+        "p50_us": 2.118,
+        "p99_us": 4.578,
         "n": 133
       },
       "warm": {
-        "p50_us": 1.851,
-        "p99_us": 2.939,
+        "p50_us": 1.865,
+        "p99_us": 3.486,
         "n": 133
       },
-      "throughput_per_sec": 1304343.3333333335
+      "throughput_per_sec": 1158770
     },
     {
       "engine": "cedar",
       "domain": "codehost",
-      "load_ms": 0.275,
-      "heap_bytes": 100808,
+      "load_ms": 0.357,
+      "heap_bytes": 100360,
       "cold": {
-        "p50_us": 10.46,
-        "p99_us": 20.697,
+        "p50_us": 10.573,
+        "p99_us": 21.667,
         "n": 133
       },
       "warm": {
-        "p50_us": 10.007,
-        "p99_us": 24.688,
+        "p50_us": 9.912,
+        "p99_us": 21.208,
         "n": 133
       },
-      "throughput_per_sec": 198553.33333333334
+      "throughput_per_sec": 211840
     },
     {
       "engine": "opa",
       "domain": "codehost",
-      "load_ms": 1.688,
-      "heap_bytes": 211608,
+      "load_ms": 1.82,
+      "heap_bytes": 211688,
       "cold": {
-        "p50_us": 101.719,
-        "p99_us": 459.508,
+        "p50_us": 102.977,
+        "p99_us": 405.626,
         "n": 133
       },
       "warm": {
-        "p50_us": 96.397,
-        "p99_us": 507.113,
+        "p50_us": 104.72,
+        "p99_us": 320.403,
         "n": 133
       },
-      "throughput_per_sec": 17060
+      "throughput_per_sec": 21210
+    },
+    {
+      "engine": "openfga",
+      "domain": "codehost",
+      "load_ms": 7.244,
+      "heap_bytes": 0,
+      "cold": {
+        "p50_us": 843.846,
+        "p99_us": 1526.396,
+        "n": 133
+      },
+      "warm": {
+        "p50_us": 700.91,
+        "p99_us": 1521.689,
+        "n": 133
+      },
+      "throughput_per_sec": 1280
     }
   ],
   "scaling": [
@@ -165,162 +216,216 @@
       "engine": "rebac",
       "dimension": "drive_depth",
       "value": 2,
-      "p50_us": 14.307,
-      "p99_us": 49.907,
-      "load_ms": 0.993,
+      "p50_us": 12.941,
+      "p99_us": 65.368,
+      "load_ms": 1.006,
       "tuples": 411
     },
     {
       "engine": "cedar",
       "dimension": "drive_depth",
       "value": 2,
-      "p50_us": 21.645,
-      "p99_us": 52.813,
-      "load_ms": 1.936,
+      "p50_us": 21.034,
+      "p99_us": 50.974,
+      "load_ms": 1.406,
       "tuples": 411
     },
     {
       "engine": "opa",
       "dimension": "drive_depth",
       "value": 2,
-      "p50_us": 494.524,
-      "p99_us": 2692.168,
-      "load_ms": 1.967,
+      "p50_us": 636.253,
+      "p99_us": 2645.202,
+      "load_ms": 1.592,
+      "tuples": 411
+    },
+    {
+      "engine": "openfga",
+      "dimension": "drive_depth",
+      "value": 2,
+      "p50_us": 5392.868,
+      "p99_us": 187979.361,
+      "load_ms": 14.243,
       "tuples": 411
     },
     {
       "engine": "rebac",
       "dimension": "drive_depth",
       "value": 4,
-      "p50_us": 19.882,
-      "p99_us": 84.019,
-      "load_ms": 1.705,
+      "p50_us": 18.071,
+      "p99_us": 80.387,
+      "load_ms": 1.217,
       "tuples": 504
     },
     {
       "engine": "cedar",
       "dimension": "drive_depth",
       "value": 4,
-      "p50_us": 37.86,
-      "p99_us": 185.607,
-      "load_ms": 2.192,
+      "p50_us": 36.489,
+      "p99_us": 73.375,
+      "load_ms": 3.255,
       "tuples": 504
     },
     {
       "engine": "opa",
       "dimension": "drive_depth",
       "value": 4,
-      "p50_us": 764.197,
-      "p99_us": 5127.852,
-      "load_ms": 1.382,
+      "p50_us": 761.239,
+      "p99_us": 5159.011,
+      "load_ms": 1.636,
+      "tuples": 504
+    },
+    {
+      "engine": "openfga",
+      "dimension": "drive_depth",
+      "value": 4,
+      "p50_us": 11821.841,
+      "p99_us": 368878.856,
+      "load_ms": 17.922,
       "tuples": 504
     },
     {
       "engine": "rebac",
       "dimension": "drive_depth",
       "value": 8,
-      "p50_us": 20.402,
-      "p99_us": 40.329,
-      "load_ms": 2.186,
+      "p50_us": 20.338,
+      "p99_us": 42.282,
+      "load_ms": 1.718,
       "tuples": 709
     },
     {
       "engine": "cedar",
       "dimension": "drive_depth",
       "value": 8,
-      "p50_us": 57.934,
-      "p99_us": 146.501,
-      "load_ms": 3.337,
+      "p50_us": 60.91,
+      "p99_us": 127.078,
+      "load_ms": 2.499,
       "tuples": 709
     },
     {
       "engine": "opa",
       "dimension": "drive_depth",
       "value": 8,
-      "p50_us": 436.149,
-      "p99_us": 4334.344,
-      "load_ms": 1.853,
+      "p50_us": 445.037,
+      "p99_us": 3966.57,
+      "load_ms": 3.694,
+      "tuples": 709
+    },
+    {
+      "engine": "openfga",
+      "dimension": "drive_depth",
+      "value": 8,
+      "p50_us": 11132.259,
+      "p99_us": 115927.001,
+      "load_ms": 26.061,
       "tuples": 709
     },
     {
       "engine": "rebac",
       "dimension": "drive_docs",
       "value": 20,
-      "p50_us": 3.389,
-      "p99_us": 12.399,
-      "load_ms": 0.204,
+      "p50_us": 3.358,
+      "p99_us": 11.446,
+      "load_ms": 0.228,
       "tuples": 79
     },
     {
       "engine": "cedar",
       "dimension": "drive_docs",
       "value": 20,
-      "p50_us": 6.494,
-      "p99_us": 12.552,
-      "load_ms": 0.201,
+      "p50_us": 6.693,
+      "p99_us": 13.548,
+      "load_ms": 0.222,
       "tuples": 79
     },
     {
       "engine": "opa",
       "dimension": "drive_docs",
       "value": 20,
-      "p50_us": 48.123,
-      "p99_us": 178.336,
-      "load_ms": 1.711,
+      "p50_us": 50.721,
+      "p99_us": 195.116,
+      "load_ms": 1.521,
+      "tuples": 79
+    },
+    {
+      "engine": "openfga",
+      "dimension": "drive_docs",
+      "value": 20,
+      "p50_us": 2041.712,
+      "p99_us": 10927.142,
+      "load_ms": 6.372,
       "tuples": 79
     },
     {
       "engine": "rebac",
       "dimension": "drive_docs",
       "value": 60,
-      "p50_us": 2.745,
-      "p99_us": 13.28,
-      "load_ms": 0.55,
+      "p50_us": 2.868,
+      "p99_us": 16.692,
+      "load_ms": 0.561,
       "tuples": 222
     },
     {
       "engine": "cedar",
       "dimension": "drive_docs",
       "value": 60,
-      "p50_us": 24.269,
-      "p99_us": 57.471,
-      "load_ms": 1.274,
+      "p50_us": 24.305,
+      "p99_us": 58.201,
+      "load_ms": 0.736,
       "tuples": 222
     },
     {
       "engine": "opa",
       "dimension": "drive_docs",
       "value": 60,
-      "p50_us": 32.124,
-      "p99_us": 342.808,
-      "load_ms": 1.256,
+      "p50_us": 30.069,
+      "p99_us": 319.087,
+      "load_ms": 1.623,
+      "tuples": 222
+    },
+    {
+      "engine": "openfga",
+      "dimension": "drive_docs",
+      "value": 60,
+      "p50_us": 1920.922,
+      "p99_us": 19553.696,
+      "load_ms": 9.272,
       "tuples": 222
     },
     {
       "engine": "rebac",
       "dimension": "drive_docs",
       "value": 120,
-      "p50_us": 5.696,
-      "p99_us": 27.285,
-      "load_ms": 1.034,
+      "p50_us": 6.382,
+      "p99_us": 14.388,
+      "load_ms": 1.053,
       "tuples": 435
     },
     {
       "engine": "cedar",
       "dimension": "drive_docs",
       "value": 120,
-      "p50_us": 74.639,
-      "p99_us": 219.994,
-      "load_ms": 2.142,
+      "p50_us": 62.709,
+      "p99_us": 143.135,
+      "load_ms": 1.431,
       "tuples": 435
     },
     {
       "engine": "opa",
       "dimension": "drive_docs",
       "value": 120,
-      "p50_us": 45.769,
-      "p99_us": 943.089,
-      "load_ms": 1.465,
+      "p50_us": 42.745,
+      "p99_us": 834.367,
+      "load_ms": 2.676,
+      "tuples": 435
+    },
+    {
+      "engine": "openfga",
+      "dimension": "drive_docs",
+      "value": 120,
+      "p50_us": 3343.14,
+      "p99_us": 17275.79,
+      "load_ms": 14.639,
       "tuples": 435
     }
   ],
@@ -328,6 +433,7 @@
     "In-process evaluation only; no network hop.",
     "Cold is the first pass after load. Warm follows a warmup pass of the same queries.",
     "Cedar policies are generated per grant; OPA uses graph.reachable because recursive rules do not compile.",
+    "OpenFGA runs in-process on the memory datastore with the check query cache disabled.",
     "HeapBytes is HeapAlloc after load and GC, minus a baseline taken before load."
   ]
 }

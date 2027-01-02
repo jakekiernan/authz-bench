@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"github.com/jakekiernan/authz-bench/internal/authzen"
 	"github.com/jakekiernan/authz-bench/internal/domains"
 )
 
@@ -18,6 +19,7 @@ func TestDifferentialAgreement(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { CloseAll(engines) })
 	queries := domains.Queries(w, 90, 7)
 	for _, p := range domains.PropertyQueries(w) {
 		queries = append(queries, p.Query)
@@ -30,6 +32,28 @@ func TestDifferentialAgreement(t *testing.T) {
 		for _, d := range dis {
 			t.Errorf("disagreement: %s", d)
 		}
+	}
+}
+
+func TestAuthZENConformance(t *testing.T) {
+	policyDir, err := PolicyDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := domains.Generate(42, domains.DemoSize())
+	ctx := context.Background()
+	engines, err := LoadAll(ctx, w, policyDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { CloseAll(engines) })
+	queries := domains.Queries(w, 60, 7)
+	dis, err := authzen.Conform(ctx, w, AuthZENPDPs(engines), queries)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(dis) > 0 {
+		t.Fatalf("disagreement: %s", dis[0])
 	}
 }
 
@@ -54,6 +78,7 @@ func TestCrossTenantDenied(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(eng.Close)
 	var user domains.SaaSUser
 	var project domains.SaaSProject
 	found := false
@@ -107,6 +132,7 @@ func TestCrossTenantBindingDenied(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(eng.Close)
 	q := ToAuthz(domains.Query{Domain: domains.SaaS, Principal: "alice", Action: "edit", Resource: "p1"})
 	if domains.Oracle(w, domains.Query{Domain: domains.SaaS, Principal: "alice", Action: "edit", Resource: "p1"}) {
 		t.Fatal("oracle allowed cross-tenant binding")

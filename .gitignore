@@ -22,3 +22,4 @@ vendor/
 
 # Local bench scratch (checked-in results live under results/)
 /tmp/
+/results/scale-quick.json

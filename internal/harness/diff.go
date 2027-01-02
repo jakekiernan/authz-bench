@@ -14,15 +14,16 @@ type Disagreement struct {
 	Rebac   bool
 	Cedar   bool
 	OPA     bool
+	OpenFGA bool
 	Details string
 }
 
 func (d Disagreement) String() string {
-	return fmt.Sprintf("%s oracle=%v rebac=%v cedar=%v opa=%v %s",
-		d.Query, d.Oracle, d.Rebac, d.Cedar, d.OPA, d.Details)
+	return fmt.Sprintf("%s oracle=%v rebac=%v cedar=%v opa=%v openfga=%v %s",
+		d.Query, d.Oracle, d.Rebac, d.Cedar, d.OPA, d.OpenFGA, d.Details)
 }
 
-// Compare checks every query against all three engines and the oracle.
+// Compare checks every query against all engines and the oracle.
 func Compare(ctx context.Context, w domains.World, engines map[string]Engines, queries []domains.Query) ([]Disagreement, error) {
 	var out []Disagreement
 	for _, q := range queries {
@@ -43,10 +44,14 @@ func Compare(ctx context.Context, w domains.World, engines map[string]Engines, q
 		if err != nil {
 			return nil, fmt.Errorf("opa %s: %w", q, err)
 		}
+		fgaOK, err := eng.OpenFGA.Check(ctx, aq)
+		if err != nil {
+			return nil, fmt.Errorf("openfga %s: %w", q, err)
+		}
 		oracle := domains.Oracle(w, q)
-		if rebacOK != oracle || cedarOK != oracle || opaOK != oracle {
+		if rebacOK != oracle || cedarOK != oracle || opaOK != oracle || fgaOK != oracle {
 			out = append(out, Disagreement{
-				Query: q, Oracle: oracle, Rebac: rebacOK, Cedar: cedarOK, OPA: opaOK,
+				Query: q, Oracle: oracle, Rebac: rebacOK, Cedar: cedarOK, OPA: opaOK, OpenFGA: fgaOK,
 			})
 		}
 	}
@@ -59,6 +64,7 @@ func LoadAll(ctx context.Context, w domains.World, policyDir string) (map[string
 	for _, domain := range []string{domains.Drive, domains.SaaS, domains.Codehost} {
 		eng, err := Load(ctx, w, domain, policyDir)
 		if err != nil {
+			CloseAll(out)
 			return nil, err
 		}
 		out[domain] = eng
