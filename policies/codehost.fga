@@ -1,0 +1,21 @@
+model
+  schema 1.1
+
+type user
+
+type org
+  relations
+    define owner: [user]
+
+type team
+  relations
+    define org: [org]
+    define parent: [team]
+    define member: [user, team#member]
+
+type repo
+  relations
+    define org: [org]
+    define admin: [user, team#member] or owner from org
+    define writer: [user, team#member] or admin
+    define reader: [user, team#member] or writer

@@ -21,6 +21,7 @@ func TestDifferentialManySeeds(t *testing.T) {
 		}
 		queries := domains.Queries(w, 120, seed+99)
 		dis, err := Compare(ctx, w, engines, queries)
+		CloseAll(engines)
 		if err != nil {
 			t.Fatalf("seed %d: %v", seed, err)
 		}
@@ -41,6 +42,7 @@ func TestUnknownActionDenied(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(eng.Close)
 	q := ToAuthz(domains.Query{Domain: domains.Drive, Principal: w.Drive.Users[0], Action: "delete", Resource: "folder:" + w.Drive.Folders[0].ID})
 	for _, e := range eng.All() {
 		ok, err := e.Check(ctx, q)

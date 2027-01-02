@@ -18,7 +18,7 @@ func TestQuickBench(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rep.Results) != 9 {
-		t.Fatalf("got %d results, want 9", len(rep.Results))
+	if len(rep.Results) != 12 {
+		t.Fatalf("got %d results, want 12", len(rep.Results))
 	}
 }

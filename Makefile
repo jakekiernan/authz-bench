@@ -1,7 +1,7 @@
 GO ?= go
 BIN := bin/authz-bench
 
-.PHONY: all build test cover lint demo bench bench-quick charts fmt tidy
+.PHONY: all build test cover lint demo bench bench-quick scale scale-full charts fmt tidy
 
 all: test
 
@@ -26,6 +26,12 @@ bench: build
 
 bench-quick: build
 	./$(BIN) bench-quick
+
+scale: build
+	./$(BIN) scale
+
+scale-full: build
+	./$(BIN) scale-full
 
 charts: build
 	./$(BIN) charts

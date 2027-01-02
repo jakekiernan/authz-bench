@@ -29,6 +29,12 @@ jobs:
           go tool cover -func=coverage.out
       - name: Demo
         run: make demo
+      - name: AuthZEN conformance
+        run: |
+          go build -o bin/authz-bench ./cmd/authz-bench
+          ./bin/authz-bench authzen
+      - name: Scale harness
+        run: ./bin/authz-bench scale
 
   lint:
     runs-on: ubuntu-latest
